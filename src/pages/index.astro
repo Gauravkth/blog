@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import {posts} from '../data/posts';
+const sorted=[...posts].sort((a,b)=>+new Date(b.publishedAt)-+new Date(a.publishedAt));
+---
+<Base title="Apna Bollywood | News, Box Office, Reviews & Film Features" description="Fast Bollywood news, box office tracking, reviews and film features from Apna Bollywood."><section class="hero wrap"><div class="kicker">Indian Cinema · Fast & Clean</div><h1>Bollywood without the clutter.</h1><p class="lede">News, box office, reviews and film culture on a lightweight static site built for speed.</p></section><section class="wrap"><h2 class="section-title">Latest</h2><div class="grid">{sorted.map(post=><PostCard post={post}/>)}</div></section></Base>

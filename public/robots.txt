@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://apnabollywood.com/sitemap-index.xml
