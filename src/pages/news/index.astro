@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import {posts} from '../../data/posts';
+const category='News';
+const filtered=posts.filter(p=>p.category===category).sort((a,b)=>+new Date(b.publishedAt)-+new Date(a.publishedAt));
+---
+<Base title={`${category} | Apna Bollywood`} description={`Latest ${category.toLowerCase()} from Apna Bollywood.`}><section class="wrap"><div class="hero"><div class="kicker">Apna Bollywood</div><h1>{category}</h1></div><div class="grid">{filtered.length?filtered.map(post=><PostCard post={post}/>):<p>Stories coming soon.</p>}</div></section></Base>

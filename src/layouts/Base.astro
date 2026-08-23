@@ -1,0 +1,6 @@
+---
+import '../styles/global.css';
+const {title='Apna Bollywood',description='Bollywood news, box office, reviews and film features.',canonical,type='website',jsonLd}=Astro.props;
+const url=canonical||new URL(Astro.url.pathname,Astro.site).toString();
+---
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={url}/><meta property="og:type" content={type}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:site_name" content="Apna Bollywood"/><meta name="twitter:card" content="summary_large_image"/><meta name="theme-color" content="#ffffff"/>{jsonLd&&<script type="application/ld+json" set:html={JSON.stringify(jsonLd)}/>}</head><body><header class="site-header"><div class="wrap header-row"><a class="brand" href="/">Apna<span>Bollywood</span></a><nav><a href="/news/">News</a><a href="/box-office/">Box Office</a><a href="/reviews/">Reviews</a><a href="/features/">Features</a></nav></div></header><main><slot/></main><footer class="site-footer"><div class="wrap">© {new Date().getFullYear()} Apna Bollywood</div></footer></body></html>

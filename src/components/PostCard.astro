@@ -1,0 +1,4 @@
+---
+const {post}=Astro.props;
+---
+<article class="card"><div class="kicker">{post.category}</div><h2><a href={`/article/${post.slug}/`}>{post.title}</a></h2><div class="meta">{new Date(post.publishedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div><p>{post.description}</p></article>

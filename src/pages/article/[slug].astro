@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import {posts} from '../../data/posts';
+export function getStaticPaths(){return posts.map(post=>({params:{slug:post.slug},props:{post}}));}
+const {post}=Astro.props;
+const canonical=new URL(`/article/${post.slug}/`,Astro.site).toString();
+const jsonLd={'@context':'https://schema.org','@type':'NewsArticle',headline:post.title,description:post.description,datePublished:post.publishedAt,dateModified:post.updatedAt||post.publishedAt,author:{'@type':'Organization',name:post.author},publisher:{'@type':'Organization',name:'Apna Bollywood'},mainEntityOfPage:canonical};
+---
+<Base title={`${post.title} | Apna Bollywood`} description={post.description} canonical={canonical} type="article" jsonLd={jsonLd}><article class="wrap article"><div class="kicker">{post.category}</div><h1>{post.title}</h1><p class="dek">{post.description}</p><div class="meta">By {post.author} · {new Date(post.publishedAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</div><div class="article-body">{post.body.map(p=><p>{p}</p>)}</div></article></Base>
