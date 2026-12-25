@@ -1,6 +1,6 @@
 ---
 title: King 2026 Box Office Collection Day Wise (Day 1)
-slug: ''
+slug: King 2026 Box Office Collection Day Wise
 seoTitle: King 2026 Box Office Collection Day Wise (Day 1)
 description: Check the official King 2026 box office collection day wise report. Shah Rukh Khan’s action thriller smashes 102.30 Cr worldwide gross on Day 1. Full breakdown.
 category: Box Office
