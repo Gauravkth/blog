@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { AUTHORS, getAuthor } from '../../data/authors';
+import { getPosts } from '../../data/posts';
+import { personNode, itemListNode, organizationNode } from '../../lib/seo';
+import { SITE, abs } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return AUTHORS.map((author) => ({ params: { slug: author.slug }, props: { author } }));
+}
+
+const { author } = Astro.props as any;
+const all = await getPosts();
+const posts = all.filter((p) => p.authorSlug === author.slug);
+
+const canonical = abs(`/author/${author.slug}/`);
+const title = `${author.name} — ${author.role} | ${SITE.name}`;
+const description = author.bio;
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: author.name, url: `/author/${author.slug}/` },
+];
+
+const schema = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${canonical}#profilepage`,
+    url: canonical,
+    name: title,
+    description,
+    isPartOf: { '@id': abs('/#website') },
+    mainEntity: personNode(getAuthor(author.name)),
+  },
+  personNode(getAuthor(author.name)),
+  organizationNode(),
+  itemListNode(`${author.name} — stories`, posts),
+];
+---
+<Base title={title} description={description} canonical={canonical} breadcrumbs={breadcrumbs} schema={schema}>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">›</span>
+      <span aria-current="page">{author.name}</span>
+    </nav>
+
+    <header class="author-head">
+      <span class="avatar" aria-hidden="true">{author.name.charAt(0)}</span>
+      <div>
+        <p class="role">{author.role}</p>
+        <h1>{author.name}</h1>
+        <p>{author.bio}</p>
+      </div>
+    </header>
+  </div>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>{posts.length} {posts.length === 1 ? 'story' : 'stories'}</h2>
+      <a class="all" href="/">All sections →</a>
+    </div>
+    {posts.length ? (
+      <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
+    ) : (
+      <p class="lede" style="padding-bottom:48px">Abhi koi story nahi — jald aa rahi hai.</p>
+    )}
+  </section>
+</Base>

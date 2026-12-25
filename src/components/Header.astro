@@ -1,0 +1,61 @@
+---
+const { pathname } = Astro.url;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/news/', label: 'News' },
+  { href: '/box-office/', label: 'Box Office' },
+  { href: '/reviews/', label: 'Reviews' },
+  { href: '/features/', label: 'Features' },
+];
+const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+---
+<div class="ticker">
+  <div class="wrap">
+    <span class="dot"></span>
+    <b>Latest</b>
+    <span class="txt">Bollywood · Box office · Reviews · Film culture — updated daily</span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/">
+      <img
+        class="brand-mark"
+        src="/logo-mark-64.png"
+        srcset="/logo-mark-64.png 64w, /logo-mark-128.png 128w"
+        sizes="44px"
+        alt="Apna Bollywood"
+        width="44"
+        height="44"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <span class="brand-word">अपना<span>Bollywood</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      {links.map((l) => (
+        <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Light / dark">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('themeToggle');
+    if (btn) btn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('ab-theme', next); } catch (e) {}
+    });
+  })();
+</script>

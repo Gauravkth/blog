@@ -1,0 +1,61 @@
+---
+import PageShell from '../components/PageShell.astro';
+import { SITE } from '../lib/site';
+const description =
+  'Apna Bollywood se kaise contact karein — story tips, corrections, press releases, advertising aur feedback ke liye email address.';
+---
+<PageShell
+  kicker="Contact"
+  heading="Contact Apna Bollywood"
+  updated="25 December 2026"
+  description={description}
+>
+  <p>
+    Sabse fast tarika email hai: <a href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a>.
+    Hum working day par 24–48 hours me reply karte hain.
+  </p>
+
+  <h2>Kis cheez ke liye likhein</h2>
+  <table>
+    <thead>
+      <tr><th>Topic</th><th>Subject line me likhein</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Story tip ya news — jo coverage miss hui</td><td><code>TIP:</code></td></tr>
+      <tr><td>Correction request (galti dikhi)</td><td><code>CORRECTION:</code></td></tr>
+      <tr><td>Press release / trailer / screening invite</td><td><code>PRESS:</code></td></tr>
+      <tr><td>Advertising ya partnership</td><td><code>ADS:</code></td></tr>
+      <tr><td>Copyright / takedown request</td><td><code>COPYRIGHT:</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Tip bhejte waqt</h2>
+  <ul>
+    <li>Kya hua, kab hua aur kaha — 3–4 lines me.</li>
+    <li>Source ya proof (link, screenshot, statement) agar hai.</li>
+    <li>Kaun contact karna hai — aapka naam aur email.</li>
+  </ul>
+  <p>
+    Anonymous tips accept hote hain, lekin publish se pehle independently verify kiye jaate hain.
+    Har tip publish nahi hoti — yeh editorial call hoti hai.
+  </p>
+
+  <h2>Corrections</h2>
+  <p>
+    Galti dikhe to article ka URL aur galat line bhejein. Verified corrections article me note ke saath
+    update hoti hain. Process: <a href="/editorial-policy/">editorial policy</a>.
+  </p>
+
+  <h2>Copyright</h2>
+  <p>
+    Koi image ya text hamare naam se galat publish hua hai to <code>COPYRIGHT:</code> subject ke saath
+    likhein — hum 72 hours me review karte hain aur zaroorat par content hata dete hain.
+  </p>
+
+  <h2>Postal / business</h2>
+  <p>
+    Apna Bollywood — Editorial Desk<br />
+    Sehore, Madhya Pradesh, India<br />
+    Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+  </p>
+</PageShell>

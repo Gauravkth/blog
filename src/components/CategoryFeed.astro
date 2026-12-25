@@ -1,0 +1,52 @@
+---
+import PostCard from './PostCard.astro';
+import type { CategoryInfo } from '../lib/taxonomy';
+const { category, posts } = Astro.props as { category: CategoryInfo; posts: any[] };
+const today = new Date().toLocaleDateString('en-IN', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
+});
+const [lead, ...rest] = posts;
+---
+<section class="wrap hero">
+  <div class="hero-top">
+    <div class="kicker-line">{category.name}</div>
+    <div class="meta">Updated {today}</div>
+  </div>
+  <h1>{category.name}</h1>
+  <p class="lede">{category.blurb}</p>
+</section>
+
+{lead ? (
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Latest in {category.name}</h2>
+      <a class="all" href="/">← All sections</a>
+    </div>
+    <div class="grid">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+    <div class="section-intro">
+      <h2>About {category.name}</h2>
+      <p>{category.description}</p>
+      <p>
+        {category.name === 'Box Office'
+          ? 'Numbers trade aur studio figures se aate hain, aur article par source aur last-updated date dono dikhte hain. Estimate aur confirmed figure alag likhe jaate hain.'
+          : category.name === 'Reviews'
+          ? 'Reviews dekhi gayi film par hote hain — spoiler-light, clear verdict ke saath. Rating hamare desk ki hoti hai, kisi studio ki nahi.'
+          : category.name === 'News'
+          ? 'Har update se pehle source verify kiya jaata hai. Galti ho to correction note ke saath article update hota hai.'
+          : 'Features aur explainers me context, history aur data — headlines se aage ki baat.'}
+        {' '}Apna Bollywood ki working style <a href="/editorial-policy/">editorial policy</a> me padhi ja sakti hai.
+      </p>
+    </div>
+  </section>
+) : (
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>{category.name}</h2>
+      <a class="all" href="/">← All sections</a>
+    </div>
+    <p class="lede" style="padding-bottom:48px">Stories coming soon — check back shortly.</p>
+    <div class="section-intro"><h2>About {category.name}</h2><p>{category.description}</p></div>
+  </section>
+)}

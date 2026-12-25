@@ -1,0 +1,6 @@
+# Purane/duplicate URLs -> naye canonical URL (301 = SEO friendly)
+/features/king-review-forced-negativity-day-1-verdicts/  /features/suraj-kumar-king-review-forced-negativity/  301
+/features/king-review-forced-negativity-day-1-verdicts   /features/suraj-kumar-king-review-forced-negativity/  301
+/article/suraj-kumar-king-review-forced-negativity/      /features/suraj-kumar-king-review-forced-negativity/  301
+/features/youtuber-suraj-kumar-a-blouse-gimmick-and-forced-negativity-for-king/  /features/suraj-kumar-king-review-forced-negativity/  301
+/article/youtuber-suraj-kumar-a-blouse-gimmick-and-forced-negativity-for-king/  /features/suraj-kumar-king-review-forced-negativity/  301

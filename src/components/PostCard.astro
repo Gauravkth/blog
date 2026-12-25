@@ -1,0 +1,18 @@
+---
+import Cover from './Cover.astro';
+const { post, ratio = '16-9' } = Astro.props;
+const date = new Date(post.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+---
+<article class="card">
+  <a href={post.url} aria-hidden="true" tabindex="-1">
+    <Cover post={post} ratio={ratio} />
+  </a>
+  <span class="chip" data-cat={post.category}>{post.category}</span>
+  <h3><a href={post.url}>{post.title}</a></h3>
+  <p>{post.description}</p>
+  <div class="card-foot">
+    <span>{date}</span>
+    <span>·</span>
+    <span>{post.author}</span>
+  </div>
+</article>

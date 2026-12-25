@@ -1,0 +1,84 @@
+---
+import PageShell from '../components/PageShell.astro';
+import { SITE } from '../lib/site';
+const description =
+  'Apna Bollywood editorial policy — sourcing standards, verification, corrections, AI use, sponsored content labelling aur reader complaints ka process.';
+---
+<PageShell
+  kicker="Standards"
+  heading="Editorial Policy"
+  updated="25 December 2026"
+  description={description}
+>
+  <p>
+    Yeh page batata hai ki Apna Bollywood par content kaise banaya, check aur correct kiya jaata hai.
+    Hum Google ke <em>helpful content</em> aur <em>spam policies</em> ke principles follow karte hain:
+    original reporting, real value for readers, aur koi misleading ya deceptive practice nahi.
+  </p>
+
+  <h2>1. Sourcing</h2>
+  <ul>
+    <li>Har factual claim ka ek source hota hai — official statement, studio/press release, trade data, court/filing ya direct interview.</li>
+    <li>Anonymous sources sirf tab use hote hain jab information public-interest ho aur source ko risk ho; tab reason article me bataya jaata hai.</li>
+    <li>Social media post tabhi news hai jab verify ho — random screenshot par story nahi banti.</li>
+  </ul>
+
+  <h2>2. Box office numbers</h2>
+  <ul>
+    <li>Numbers trade sources / studio figures se aate hain aur article me source mention hota hai.</li>
+    <li>Estimates aur confirmed figures alag-alag likhe jaate hain — "estimate" ko "confirmed" nahi banate.</li>
+    <li>Figures update hone par article ka <em>Last updated</em> timestamp badalta hai.</li>
+  </ul>
+
+  <h2>3. Reviews</h2>
+  <ul>
+    <li>Review dekhi gayi film par hota hai — theater ya official screener.</li>
+    <li>Spoilers avoid kiye jaate hain; zaroori ho to warning di jaati hai.</li>
+    <li>Verdict aur rating editorial decision hai. Producer/PR ka koi control nahi.</li>
+  </ul>
+
+  <h2>4. AI aur automation</h2>
+  <p>
+    Writing ke process me tools ka use ho sakta hai (drafting, formatting, translation), lekin
+    <strong>har story publish se pehle insaan padhta, check karta aur edit karta hai</strong>. Koi article
+    automated tarike se bina review publish nahi hota. Photos aur visuals ke liye AI-generated artwork
+    ho to caption me clarify kiya jaata hai.
+  </p>
+
+  <h2>5. Corrections</h2>
+  <ol>
+    <li>Reader ya internal check se galti pata chalti hai.</li>
+    <li>Hum source se dobara verify karte hain.</li>
+    <li>Article correct hota hai aur (jahan zaroori ho) neeche notes me
+      <em>“Correction: [date] — pehle X likha gaya tha, ab Y”</em> jaisa note lagta hai.</li>
+    <li>Badi galti par update timestamp ke saath visible correction notice rehta hai.</li>
+  </ol>
+  <p>Correction bhejein: <a href={`mailto:${SITE.email}?subject=CORRECTION:`}>{SITE.email}</a>.</p>
+
+  <h2>6. Sponsored aur affiliate content</h2>
+  <p>
+    Agar kabhi sponsored content aaega to headline ke saath <strong>“Sponsored”</strong> ya
+    <strong>“Partnered”</strong> label hoga, aur wo editorial stories se alag dikhega. Affiliate links
+    ho to disclosure article ke top par hoti hai. Paid content ko review ki tarah present karna
+    hamare rules me allowed nahi.
+  </p>
+
+  <h2>7. Photos, logos aur copyright</h2>
+  <p>
+    Self-made artwork aur licensed images use ki jaati hain. Film stills/maneepen editorial reporting ke
+    context me use hote hain aur unke rights respective owners ke paas hain. Kisi bhi copyright concern
+    ke liye <code>COPYRIGHT:</code> subject ke saath humein likhein — 72 hours me review hota hai.
+  </p>
+
+  <h2>8. Reader complaints</h2>
+  <p>
+    Kisi story ke content, tone ya accuracy par objection ho to article ka URL bhejein. Har complaint ka
+    jawab 3 working days me diya jaata hai; result se disagree karein to escalate karne ka option rehta hai.
+  </p>
+
+  <h2>9. Independence</h2>
+  <p>
+    Editorial decisions advertisers, studios ya PR se independent hain. Advertisers ko stories par
+    approve/reject ka koi right nahi hota.
+  </p>
+</PageShell>

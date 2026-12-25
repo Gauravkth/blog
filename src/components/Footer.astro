@@ -1,0 +1,61 @@
+---
+import { SITE } from '../lib/site';
+const year = new Date().getFullYear();
+const sections = [
+  { href: '/news/', label: 'News' },
+  { href: '/box-office/', label: 'Box Office' },
+  { href: '/reviews/', label: 'Reviews' },
+  { href: '/features/', label: 'Features' },
+];
+const company = [
+  { href: '/about/', label: 'About us' },
+  { href: '/author/apna-bollywood/', label: 'Editorial team' },
+  { href: '/contact/', label: 'Contact' },
+  { href: '/editorial-policy/', label: 'Editorial policy' },
+];
+const legal = [
+  { href: '/privacy-policy/', label: 'Privacy policy' },
+  { href: '/terms/', label: 'Terms of use' },
+  { href: '/sitemap-index.xml', label: 'Sitemap' },
+  { href: '/rss.xml', label: 'RSS feed' },
+];
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/">
+          <img
+            src="/logo-mark-64.png"
+            srcset="/logo-mark-64.png 64w, /logo-mark-128.png 128w"
+            sizes="56px"
+            alt=""
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="brand-word">अपना<span>Bollywood</span></span>
+        </a>
+        <p>Fast, clean coverage of Hindi cinema — box office numbers, reviews and film culture without the clutter. Har story source-checked aur updated.</p>
+        <a class="footer-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="col-title">Sections</h2>
+        {sections.map((l) => <a href={l.href}>{l.label}</a>)}
+      </div>
+      <div class="footer-col">
+        <h2 class="col-title">Company</h2>
+        {company.map((l) => <a href={l.href}>{l.label}</a>)}
+      </div>
+      <div class="footer-col">
+        <h2 class="col-title">Legal</h2>
+        {legal.map((l) => <a href={l.href}>{l.label}</a>)}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} {SITE.name}. All rights reserved.</span>
+      <span>Made for readers who love cinema · {SITE.url.replace('https://', '')}</span>
+    </div>
+  </div>
+</footer>

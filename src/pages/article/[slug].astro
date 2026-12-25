@@ -1,0 +1,30 @@
+---
+/**
+ * Purane URL (/article/slug/) ko naye structure (/category/slug/) par bhejte hain.
+ * Google purane links ko isi redirect ke through naya URL samajhta hai — backlinks safe.
+ */
+import { getPosts } from '../../data/posts';
+import { SITE, abs } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const target = abs(post.url);
+---
+<!doctype html>
+<html lang={SITE.inLanguage}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Moved: {post.title}</title>
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script is:inline define:vars={{ target }}>location.replace(target);</script>
+  </head>
+  <body>
+    <p>This story has a new home: <a href={target}>{post.title}</a></p>
+  </body>
+</html>

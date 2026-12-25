@@ -1,0 +1,60 @@
+---
+/**
+ * Cover art: uses the post's real image if present, otherwise generates a
+ * deterministic cinematic gradient + film-strip pattern (no network requests).
+ */
+const { post, ratio = '16-9', showLabel = false, eager = false } = Astro.props;
+const title: string = post.title;
+const category: string = post.category;
+
+const palettes: Record<string, string[][]> = {
+  News: [['#0a4b91', '#3fa4f5'], ['#0d3f78', '#54b0f8'], ['#084a8a', '#2b93ea']],
+  'Box Office': [['#0a5a44', '#22c08f'], ['#0b4c3a', '#2ad39d'], ['#0a5540', '#17b083']],
+  Reviews: [['#33235f', '#8b6ae6'], ['#2b1d55', '#9a7cf0'], ['#382a68', '#7a58d8']],
+  Features: [['#7a4e08', '#f2c865'], ['#6d4407', '#ffd97d'], ['#83540a', '#e8b551']],
+};
+const list = palettes[category] || [['#1b1512', '#5c1a22']];
+let h = 0;
+for (let i = 0; i < title.length; i++) h = (h * 31 + title.charCodeAt(i)) % 997;
+const [c1, c2] = list[h % list.length];
+const angle = 110 + (h % 60);
+const seed = h;
+const initial = title.trim().charAt(0).toUpperCase();
+const ratioClass = `ratio-${ratio}`;
+---
+<div class:list={['cover', ratioClass]}>
+  {post.featuredImage ? (
+    <img src={post.featuredImage} alt={post.imageAlt || title} loading={eager ? 'eager' : 'lazy'} />
+  ) : (
+    <>
+      <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label={title}>
+        <defs>
+          <linearGradient id={`g${seed}`} gradientTransform={`rotate(${angle} .5 .5)`}>
+            <stop offset="0%" stop-color={c1} />
+            <stop offset="100%" stop-color={c2} />
+          </linearGradient>
+          <radialGradient id={`r${seed}`} cx="72%" cy="18%" r="70%">
+            <stop offset="0%" stop-color="rgba(255,255,255,.28)" />
+            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+          </radialGradient>
+          <pattern id={`p${seed}`} width="26" height="26" patternUnits="userSpaceOnUse">
+            <rect width="26" height="9" y="0" fill="rgba(0,0,0,.16)" />
+            <rect width="26" height="9" y="17" fill="rgba(0,0,0,.16)" />
+            <rect width="6" height="5" x="10" y="2" rx="1.4" fill="rgba(255,255,255,.13)" />
+            <rect width="6" height="5" x="10" y="19" rx="1.4" fill="rgba(255,255,255,.13)" />
+          </pattern>
+        </defs>
+        <rect width="640" height="400" fill={`url(#g${seed})`} />
+        <rect width="640" height="400" fill={`url(#r${seed})`} />
+        <rect width="640" height="400" fill={`url(#p${seed})`} opacity=".32" />
+        <circle cx="520" cy="60" r="130" fill="rgba(255,255,255,.05)" />
+        <circle cx="120" cy="330" r="170" fill="rgba(0,0,0,.10)" />
+        <text x="34" y="330" font-family="Georgia,serif" font-size="230" font-weight="700"
+          fill="rgba(255,255,255,.12)">{initial}</text>
+        <text x="36" y="46" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700"
+          letter-spacing="4" fill="rgba(255,255,255,.55)">{category.toUpperCase()}</text>
+      </svg>
+      {showLabel && <div class="cover-label">{title}</div>}
+    </>
+  )}
+</div>

@@ -1,0 +1,117 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, abs, OG_DEFAULT } from '../lib/site';
+import { graph, organizationNode, websiteNode, breadcrumbNode, webPageNode } from '../lib/seo';
+
+type Crumb = { name: string; url: string };
+
+const {
+  title = `${SITE.name} — Bollywood News, Box Office & Reviews`,
+  description = SITE.description,
+  canonical,
+  type = 'website',
+  image,
+  imageAlt,
+  publishedTime,
+  modifiedTime,
+  section,
+  tags = [] as string[],
+  noindex = false,
+  breadcrumbs,
+  schema = [] as any[],
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const canonicalUrl = canonical || abs(path);
+const isHome = path === '/';
+const ogImage = image ? abs(image) : OG_DEFAULT.url;
+const ogAlt = imageAlt || OG_DEFAULT.alt;
+
+const BUILD_STAMP = 'v3.1 · theme v2 · Fraunces+Inter · SEO graph · 2026-12-25';
+const robots = noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+const jsonLd = graph([
+  organizationNode(),
+  isHome ? websiteNode() : null,
+  breadcrumbs && breadcrumbs.length > 1 ? breadcrumbNode(breadcrumbs as Crumb[]) : null,
+  webPageNode({ canonical: canonicalUrl, name: title, description }),
+  ...schema,
+]);
+const pretty = (o: unknown) => JSON.stringify(o);
+---
+<!doctype html>
+<html lang={SITE.inLanguage} data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="googlebot" content={robots} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(OG_DEFAULT.width)} />
+    <meta property="og:image:height" content={String(OG_DEFAULT.height)} />
+    <meta property="og:image:alt" content={ogAlt} />
+    {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {type === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {type === 'article' && section && <meta property="article:section" content={section} />}
+    {type === 'article' && tags.map((t: string) => <meta property="article:tag" content={t} />)}
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    {SITE.twitterHandle && <meta name="twitter:site" content={`@${SITE.twitterHandle}`} />}
+    {SITE.twitterHandle && <meta name="twitter:creator" content={`@${SITE.twitterHandle}`} />}
+
+    <meta name="ab-build" content={BUILD_STAMP} />
+    <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1015" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="author" content={SITE.name} />
+
+    <!-- Fonts: self-hosted, no third-party CDN (privacy + speed) -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/logo-avatar.png" color="#026ed2" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — RSS`} href={abs('/rss.xml')} />
+
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('ab-theme');
+          const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json" set:html={pretty(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

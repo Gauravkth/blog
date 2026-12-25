@@ -1,0 +1,74 @@
+---
+import PageShell from '../components/PageShell.astro';
+import { SITE } from '../lib/site';
+const description =
+  'Apna Bollywood privacy policy — kaunsa data collect hota hai, cookies, local storage, third-party services aur aapke rights (DPDP Act 2023 & GDPR).';
+---
+<PageShell
+  kicker="Legal"
+  heading="Privacy Policy"
+  updated="25 December 2026"
+  description={description}
+>
+  <p>
+    Yeh policy batati hai ki <strong>apnabollywood.com</strong> par aapka data kaise handle hota hai.
+    Short version: hum minimum collect karte hain, aapko track karne ke liye ads network nahi chalate,
+    aur jo chhota data hai wo bhi transparent hai.
+  </p>
+
+  <h2>1. Hum kya collect karte hain</h2>
+  <ul>
+    <li><strong>Theme preference</strong> — light/dark choice aapke browser ke <code>localStorage</code> me
+      (<code>ab-theme</code>) save hoti hai. Server par nahi jaati, kabhi nahi.</li>
+    <li><strong>Server logs</strong> — hosting provider (Cloudflare) standard technical logs rakhta hai:
+      IP address, browser/user-agent, requested URL aur timestamp — security aur abuse prevention ke liye.</li>
+    <li><strong>Email</strong> — agar aap humein likhte hain, to aapka email aur message sirf reply ke liye
+      use hota hai.</li>
+  </ul>
+  <p>Hum naam, phone number, address ya payment details nahi maangte. Koi login/account system nahi hai.</p>
+
+  <h2>2. Cookies</h2>
+  <p>
+    Site khud koi advertising ya tracking cookie set nahi karti. Preferences ke liye sirf browser
+    <code>localStorage</code> use hota hai, jo cookie nahi hai aur kabhi server ko nahi bhejta.
+  </p>
+
+  <h2>3. Third-party services</h2>
+  <ul>
+    <li><strong>Cloudflare</strong> — hosting, CDN aur security. Cloudflare apne standard logs rakhta hai.</li>
+    <li><strong>Share buttons</strong> — article par WhatsApp, X, Facebook share links hote hain. Wo tabhi
+      kaam karte hain jab aap click karein; click karne par aap us platform ki privacy policy ke under
+      aa jaate hain.</li>
+    <li><strong>Embedded media</strong> — agar kisi article me video/embed ho, to us platform ke apne
+      cookies aur policies lagti hain.</li>
+    <li><strong>Fonts</strong> — website ke fonts hamare hi server se load hote hain, kisi Google/CDN
+      font service se nahi (isliye aapka IP kisi third-party ko fonts ke liye nahi jaata).</li>
+  </ul>
+  <p>Agar future me analytics ya advertising add hoti hai, yeh page update kiya jayega aur (jahan zaroori ho) consent liya jayega.</p>
+
+  <h2>4. Data kitna time rakha jaata hai</h2>
+  <ul>
+    <li>Server logs: hosting provider ki standard retention window tak.</li>
+    <li>Emails: 24 mahine tak, taaki conversation trail rahe; uske baad delete.</li>
+    <li>localStorage preference: aapke browser me jab tak aap clear na karein.</li>
+  </ul>
+
+  <h2>5. Aapke rights</h2>
+  <p>
+    India ke <strong>Digital Personal Data Protection Act, 2023</strong> aur (jahan applicable ho) GDPR ke
+    under aapko apne data ka access, correction aur deletion maangne ka right hai. Request ke liye
+    <a href={`mailto:${SITE.email}?subject=PRIVACY:`}>{SITE.email}</a> par likhein — 30 din me reply.
+  </p>
+
+  <h2>6. Bachchon ki privacy</h2>
+  <p>Site 13 saal se kam umar ke bachchon se jaan-boojh kar data collect nahi karti. Agar aisa data aaya hai to humein batayein, hum delete kar denge.</p>
+
+  <h2>7. Security</h2>
+  <p>Site HTTPS par chalti hai. Data in transit encrypted rehta hai. Phir bhi internet par koi bhi system 100% secure nahi hota — ahem detail email par na bhejein.</p>
+
+  <h2>8. Policy updates</h2>
+  <p>Yeh page change hone par "Last updated" date badal jaati hai. Bade changes par site par note bhi lagaya jayega.</p>
+
+  <h2>9. Contact</h2>
+  <p>Privacy related koi bhi sawaal: <a href={`mailto:${SITE.email}?subject=PRIVACY:`}>{SITE.email}</a></p>
+</PageShell>

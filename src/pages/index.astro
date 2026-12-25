@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import Cover from '../components/Cover.astro';
+import { getPosts } from '../data/posts';
+import { SITE, abs } from '../lib/site';
+import { collectionPageNode, itemListNode, graph } from '../lib/seo';
+import { CATEGORY_LIST } from '../lib/taxonomy';
+
+const posts = await getPosts();
+const [lead, ...rest] = posts;
+const side = rest.slice(0, 4);
+const grid = rest.slice(0, 6);
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+const canonical = abs('/');
+const homeDescription =
+  'Bollywood news, day-wise box office collection, honest movie reviews and film features — Apna Bollywood par sab kuch clean aur fast.';
+const schema = [
+  collectionPageNode({ canonical, name: `${SITE.name} — Latest stories`, description: homeDescription, posts: posts.slice(0, 10) }),
+  itemListNode('Top stories', posts.slice(0, 5)),
+];
+---
+<Base
+  title="Apna Bollywood — Bollywood News, Box Office & Reviews"
+  description={homeDescription}
+  canonical={canonical}
+  schema={schema}
+>
+  <section class="wrap hero">
+    <div class="hero-top">
+      <div class="kicker-line">Indian Cinema · Est. 2026</div>
+      <div class="meta">Updated {today}</div>
+    </div>
+    <h1>Bollywood,<br />without the <em>clutter</em>.</h1>
+    <p class="lede">Box office numbers, honest reviews and film culture — written for readers who want the story, not the noise.</p>
+  </section>
+
+  {lead && (
+    <section class="wrap">
+      <div class="lead-grid">
+        <article class="lead">
+          <a href={lead.url} aria-hidden="true" tabindex="-1">
+            <Cover post={lead} ratio="16-9" eager={true} />
+          </a>
+          <span class="chip" data-cat={lead.category}>{lead.category}</span>
+          <h2 class="lead-title"><a href={lead.url}>{lead.title}</a></h2>
+          <p>{lead.description}</p>
+          <div class="byline">
+            <span class="avatar">{lead.author.charAt(0)}</span>
+            <span><b>{lead.author}</b> · {fmt(lead.publishedAt)} · {lead.readingTime} min read</span>
+          </div>
+          <a class="readmore" href={lead.url}>Read the story <span>→</span></a>
+        </article>
+
+        {side.length > 0 && (
+          <aside class="side-list">
+            <h2>Top stories</h2>
+            {side.map((post, i) => (
+              <div class="side-item">
+                <span class="num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3><a href={post.url}>{post.title}</a></h3>
+                  <div class="meta">{post.category} · {fmt(post.publishedAt)}</div>
+                </div>
+              </div>
+            ))}
+          </aside>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Latest stories</h2>
+      <a class="all" href="/news/">All news →</a>
+    </div>
+    {grid.length ? (
+      <div class="grid">
+        {grid.map((post) => <PostCard post={post} />)}
+      </div>
+    ) : (
+      <p class="lede" style="padding-bottom:40px">Pehla article publish karo — <a href="/admin/" style="color:var(--accent)">/admin/</a></p>
+    )}
+  </section>
+
+  <section class="wrap newsletter">
+    <div class="panel">
+      <div>
+        <h2>The daily box office brief</h2>
+        <p>Ek email, har subah — opening day numbers, weekend trends aur reviews. Spam nahi, sirf cinema.</p>
+      </div>
+      <form class="subscribe" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Coming soon';">
+        <input type="email" placeholder="you@email.com" aria-label="Email address" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+</Base>

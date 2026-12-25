@@ -1,0 +1,108 @@
+# Apna Bollywood CMS — Sveltia CMS (Decap CMS drop-in)
+# Login: https://apnabollywood.com/admin/  ->  "Sign In Using Access Token"
+# NOTE: base_url / auth_endpoint jaan-boojh kar hata diye gaye hain (auth.apnabollywood.com DNS
+# exist nahi karta). Multi-user OAuth chahiye to baad me sveltia-cms-auth worker deploy karke
+# base_url wapas add karna.
+
+backend:
+  name: github
+  repo: Gauravkth/blog
+  branch: main
+
+site_url: https://apnabollywood.com
+display_url: https://apnabollywood.com
+
+media_folder: public/uploads
+public_folder: /uploads
+
+publish_mode: simple
+
+collections:
+  - name: posts
+    label: Articles
+    label_singular: Article
+    folder: src/content/posts
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} — {{category}}"
+    # Publish hone par URL banega: /{category}/{slug}/
+    # e.g. Box Office + "king-box-office-collection"  ->  /box-office/king-box-office-collection/
+
+    fields:
+      - {
+          label: "Headline",
+          name: "title",
+          widget: "string",
+          hint: "Jo headline site par dikhega. Seedha aur clear rakhein.",
+        }
+      - {
+          label: "URL slug (optional)",
+          name: "slug",
+          widget: "string",
+          required: false,
+          hint: "URL ka last part. Khali chhodo to headline se automatic ban jayega. Chhote letters aur hyphen: king-box-office-collection",
+        }
+      - {
+          label: "SEO Title (optional)",
+          name: "seoTitle",
+          widget: "string",
+          required: false,
+          hint: "Google me dikhne wala title. 60 characters se kam rakhein. Khali chhoda to headline use hoga.",
+        }
+      - {
+          label: "Excerpt / Meta Description",
+          name: "description",
+          widget: "text",
+          hint: "1-2 line summary (140-160 characters). Google result aur social share card par yahi dikhta hai.",
+        }
+      - {
+          label: "Category",
+          name: "category",
+          widget: "select",
+          options: ["News", "Box Office", "Reviews", "Features"],
+          hint: "Category se URL ka pehla part banta hai: News → /news/, Box Office → /box-office/",
+        }
+      - { label: "Author", name: "author", widget: "string", default: "Apna Bollywood", hint: "Byline. Author page apne aap ban jata hai." }
+      - {
+          label: "Publish Date",
+          name: "publishedAt",
+          widget: "datetime",
+          date_format: "YYYY-MM-DD",
+          time_format: "HH:mm",
+          format: "YYYY-MM-DDTHH:mm:ssZ",
+        }
+      - {
+          label: "Updated Date (optional)",
+          name: "updatedAt",
+          widget: "datetime",
+          required: false,
+          date_format: "YYYY-MM-DD",
+          time_format: "HH:mm",
+          format: "YYYY-MM-DDTHH:mm:ssZ",
+          hint: "Jab numbers ya details update karein, yeh date badal dein — article par 'Last updated' dikhta hai aur SEO me fresh signal jaata hai.",
+        }
+      - {
+          label: "Featured Image (optional)",
+          name: "featuredImage",
+          widget: "image",
+          required: false,
+          hint: "Khali chhoda to category ke hisaab se apne aap design poster ban jaata hai.",
+        }
+      - {
+          label: "Image Alt Text",
+          name: "imageAlt",
+          widget: "string",
+          required: false,
+          hint: "Image me kya dikh raha hai — screen reader aur Google Images ke liye.",
+        }
+      - { label: "Tags", name: "tags", widget: "list", required: false, default: [] }
+      - {
+          label: "Draft",
+          name: "draft",
+          widget: "boolean",
+          default: false,
+          hint: "ON = site par nahi dikhega (sirf local preview me).",
+        }
+      - { label: "Article", name: "body", widget: "markdown" }

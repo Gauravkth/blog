@@ -1,0 +1,163 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../data/posts';
+import { getAuthor } from '../../data/authors';
+import { articleNode, personNode } from '../../lib/seo';
+import { SITE, abs, OG_DEFAULT } from '../../lib/site';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { category: post.categorySlug, slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post.entry);
+const author = getAuthor(post.author);
+
+const canonical = abs(post.url);
+const fmt = (d: string) =>
+  new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+const iso = (d: string) => new Date(d).toISOString();
+const imageUrl = post.featuredImage ? abs(post.featuredImage) : OG_DEFAULT.url;
+
+const shareText = encodeURIComponent(post.title);
+const shareUrl = encodeURIComponent(canonical);
+
+const all = await getPosts();
+const sameCat = all.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 3);
+const related = sameCat.length ? sameCat : all.filter((p) => p.slug !== post.slug).slice(0, 3);
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: post.category, url: post.categoryUrl },
+  { name: post.title, url: post.url },
+];
+
+const pageTitle = post.seoTitle || `${post.title} | ${SITE.name}`;
+
+const schema = [articleNode(post, { canonical, author, imageUrl }), personNode(author)];
+---
+<Base
+  title={pageTitle}
+  description={post.description}
+  canonical={canonical}
+  type="article"
+  image={imageUrl}
+  imageAlt={post.imageAlt || post.title}
+  publishedTime={post.publishedAt}
+  modifiedTime={post.updatedAt || post.publishedAt}
+  section={post.category}
+  tags={post.tags}
+  breadcrumbs={breadcrumbs}
+  schema={schema}
+>
+  <div class="progress" id="progress"></div>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">›</span>
+      <a href={post.categoryUrl}>{post.category}</a><span class="sep">›</span>
+      <span aria-current="page">{post.title.length > 52 ? post.title.slice(0, 52) + '…' : post.title}</span>
+    </nav>
+
+    <div class="article-layout">
+      <article class="article">
+        <header class="article-head">
+          <span class="chip" data-cat={post.category}>{post.category}</span>
+          <h1>{post.title}</h1>
+          <p class="dek">{post.description}</p>
+          <div class="byline">
+            <span class="avatar">{author.name.charAt(0)}</span>
+            <span>
+              By <a href={post.authorUrl} rel="author"><b>{author.name}</b></a>
+              · <time datetime={iso(post.publishedAt)}>{fmt(post.publishedAt)}</time>
+              · {post.readingTime} min read
+            </span>
+          </div>
+          {post.updatedAt && (
+            <p class="last-updated">
+              <span aria-hidden="true">●</span> Last updated: <b><time datetime={iso(post.updatedAt)}>{fmt(post.updatedAt)}</time></b>
+            </p>
+          )}
+        </header>
+
+        <figure class="article-hero" style="margin:0">
+          <Cover post={post} ratio="16-9" eager={true} />
+        </figure>
+
+        <div class="article-body"><Content /></div>
+
+        {post.tags.length > 0 && (
+          <ul class="tags" aria-label="Tags" style="list-style:none;padding:8px 0 0">
+            {post.tags.map((t) => <li><span>#{t}</span></li>)}
+          </ul>
+        )}
+
+        <div class="author-box">
+          <span class="avatar">{author.name.charAt(0)}</span>
+          <div>
+            <h4><a href={post.authorUrl}>{author.name}</a></h4>
+            <p>{author.role} · {author.bio.slice(0, 130)}…</p>
+          </div>
+        </div>
+      </article>
+
+      <aside class="rail" aria-label="Share and section links">
+        <span class="label">Share</span>
+        <a href={`https://wa.me/?text=${shareText}%20${shareUrl}`} rel="noopener nofollow" target="_blank">WhatsApp</a>
+        <a href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`} rel="noopener nofollow" target="_blank">X / Twitter</a>
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`} rel="noopener nofollow" target="_blank">Facebook</a>
+        <button type="button" id="copyLink" data-url={canonical}>Copy link</button>
+        <a href={post.categoryUrl}>More {post.category} →</a>
+      </aside>
+    </div>
+  </div>
+
+  {related.length > 0 && (
+    <section class="wrap section">
+      <div class="section-head">
+        <h2>Read next</h2>
+        <a class="all" href={post.categoryUrl}>All {post.category} →</a>
+      </div>
+      <div class="grid">
+        {related.map((p) => <PostCard post={p} />)}
+      </div>
+    </section>
+  )}
+
+  <script is:inline>
+    (() => {
+      const btn = document.getElementById('copyLink');
+      if (btn) {
+        btn.addEventListener('click', async () => {
+          const url = btn.dataset.url || location.href;
+          try {
+            await navigator.clipboard.writeText(url);
+          } catch (e) {
+            const t = document.createElement('textarea');
+            t.value = url; document.body.appendChild(t); t.select();
+            document.execCommand('copy'); t.remove();
+          }
+          btn.textContent = 'Copied ✓';
+          btn.dataset.copied = 'true';
+          setTimeout(() => { btn.textContent = 'Copy link'; btn.dataset.copied = 'false'; }, 1800);
+        });
+      }
+      const bar = document.getElementById('progress');
+      if (!bar) return;
+      const update = () => {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+      };
+      addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      update();
+    })();
+  </script>
+</Base>

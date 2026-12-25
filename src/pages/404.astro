@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+import { CATEGORY_LIST } from '../lib/taxonomy';
+---
+<Base
+  title={`Page not found | ${SITE.name}`}
+  description="Yeh page maujood nahi hai — home par wapas chalein aur latest Bollywood stories padhein."
+  noindex={true}
+>
+  <div class="wrap">
+    <article class="page-shell">
+      <p class="kicker-line">404</p>
+      <h1>Page not found</h1>
+      <div class="prose">
+        <p>Yeh link kaam nahi kar raha — ho sakta hai URL purana ho ya story move ho gayi ho.</p>
+        <ul>
+          {CATEGORY_LIST.map((c) => <li><a href={`/${c.slug}/`}>{c.name}</a> — {c.blurb}</li>)}
+        </ul>
+        <p>Ya seedha <a href="/">home page</a> par chalein aur latest stories dekhein.</p>
+      </div>
+    </article>
+  </div>
+</Base>

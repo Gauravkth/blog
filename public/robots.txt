@@ -1,0 +1,8 @@
+# Apna Bollywood — https://apnabollywood.com
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /article/
+
+# Crawl-delay ki zaroorat nahi, sitemap se sab mil jayega
+Sitemap: https://apnabollywood.com/sitemap-index.xml

@@ -1,0 +1,63 @@
+---
+import PageShell from '../components/PageShell.astro';
+import { SITE, abs } from '../lib/site';
+import { organizationNode } from '../lib/seo';
+
+const description =
+  'Apna Bollywood kya hai, kaun likhta hai aur stories kaise check hoti hain — hamara editorial standard, sourcing aur correction process.';
+---
+<PageShell
+  kicker="About"
+  heading="About Apna Bollywood"
+  updated="25 December 2026"
+  description={description}
+  schema={[organizationNode()]}
+>
+  <p>
+    <strong>Apna Bollywood</strong> ek independent Hindi-cinema news desk hai. Hum box office numbers,
+    film reviews, casting news aur film culture par likhte hain — simple language me, bina clutter ke.
+    Site isliye bani kyunki film news padhne ke liye 15 pop-ups, auto-play videos aur 40 trackers
+    zaroori nahi hone chahiye.
+  </p>
+
+  <h2>Hum kya cover karte hain</h2>
+  <ul>
+    <li><a href="/box-office/">Box Office</a> — day-wise collection, opening weekend, worldwide total aur verdict.</li>
+    <li><a href="/news/">News</a> — casting, release dates, trailers aur industry announcements.</li>
+    <li><a href="/reviews/">Reviews</a> — spoiler-light reviews with story, performances, music aur verdict.</li>
+    <li><a href="/features/">Features</a> — explainers, lists aur long reads on Hindi cinema.</li>
+  </ul>
+
+  <h2>Stories kaise banti hain</h2>
+  <ol>
+    <li><strong>Source pehle.</strong> Har figure ke saath uska source hota hai — studio/press release, official trade data ya on-record statement.</li>
+    <li><strong>Verify, phir publish.</strong> Numbers aane ke baad bhi cross-check hote hain; conflicting figures ho to hum dono likhte hain.</li>
+    <li><strong>Update karte hain.</strong> Box office numbers badalte hain, isliye article par <em>Last updated</em> timestamp dikhta hai.</li>
+    <li><strong>Correction openly.</strong> Galti ho to chhupate nahi — article me correction note lagta hai. Details <a href="/editorial-policy/">editorial policy</a> me.</li>
+  </ol>
+
+  <h2>Kaun likhta hai</h2>
+  <p>
+    Abhi saara content <a href="/author/apna-bollywood/">Apna Bollywood Editorial Desk</a> ke naam se
+    publish hota hai. Har story ka byline, author page aur publish/update date visible hota hai — kyunki
+    reader ko pata hona chahiye ki wo kise padh raha hai.
+  </p>
+
+  <h2>Language</h2>
+  <p>
+    Reporting English me hai, lekin Hinglish phrasing allowed hai jahan natural lage — kyunki hamare
+    readers wahin se aate hain. Headlines clear rakhte hain, clickbait nahi.
+  </p>
+
+  <h2>Independent aur transparent</h2>
+  <p>
+    Site par display advertising ya sponsored content aane par usko saaf label kiya jayega. Koi studio
+    ya PR agency hamare reviews ka content decide nahi karti. Review verdict editorial decision hota hai.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Story tip, correction ya feedback: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> ·
+    <a href="/contact/">contact page</a>. Hum har working day par emails padhte hain.
+  </p>
+</PageShell>

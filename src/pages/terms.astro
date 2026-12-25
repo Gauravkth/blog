@@ -1,0 +1,79 @@
+---
+import PageShell from '../components/PageShell.astro';
+import { SITE } from '../lib/site';
+const description =
+  'Apna Bollywood terms of use — content ka copyright, permitted use, third-party links, accuracy disclaimer aur applicable law.';
+---
+<PageShell
+  kicker="Legal"
+  heading="Terms of Use"
+  updated="25 December 2026"
+  description={description}
+>
+  <p>
+    Is website ko use karke aap neeche diye terms accept karte hain. Simple language me likha gaya hai
+    taaki sab clear rahe.
+  </p>
+
+  <h2>1. Website ka use</h2>
+  <p>
+    Apna Bollywood ek news aur information website hai. Aap ise personal, non-commercial reading ke liye
+    use kar sakte hain. Automated scraping, bulk copying, ya site ko kisi aur product me re-publish karna
+    allowed nahi hai.
+  </p>
+
+  <h2>2. Copyright</h2>
+  <p>
+    Hamare original text, headlines, artwork aur layout ka copyright Apna Bollywood ke paas hai. Aap
+    <strong>link</strong> share kar sakte hain, headline quote kar sakte hain aur 100 shabd tak excerpt
+    attribution ke saath le sakte hain. Poora article copy karke kisi aur site/blog par publish karna
+    allowed nahi.
+  </p>
+  <p>
+    Film stills, posters aur third-party trademarks unke respective owners ke paas hain aur reporting ke
+    context me use hote hain.
+  </p>
+
+  <h2>3. Accuracy / disclaimer</h2>
+  <p>
+    Hum accuracy par kaam karte hain, lekin box office numbers, release dates aur industry news badalte
+    rehte hain. Content "as is" provided hai — koi warranty nahi. Kisi financial, legal ya business
+    decision se pehle independent source se verify karein.
+  </p>
+
+  <h2>4. Reviews aur opinions</h2>
+  <p>
+    Reviews aur opinion pieces editorial views hain. Rating kisi official body se nahi, hamare desk se
+    aati hai.
+  </p>
+
+  <h2>5. Comments aur interactions</h2>
+  <p>
+    Site par comment system nahi hai, lekin email/social par bheji gayi abusive, threatening ya defamatory
+    material ignore ya report kiya ja sakta hai.
+  </p>
+
+  <h2>6. Third-party links</h2>
+  <p>
+    Articles me bahar ke links ho sakte hain. Un sites ke content, ads ya policies ke liye hum
+    responsible nahi hain.
+  </p>
+
+  <h2>7. Availability</h2>
+  <p>
+    Site ko kabhi bhi maintenance ya technical reason se down hone ka right reserve hai. Koi uptime
+    guarantee nahi hai.
+  </p>
+
+  <h2>8. Changes</h2>
+  <p>Terms update hone par "Last updated" date badal jaati hai. Continued use ka matlab naye terms accept.</p>
+
+  <h2>9. Applicable law</h2>
+  <p>
+    Yeh terms India ke laws ke under hain. Disputes Madhya Pradesh, India ke competent courts ke
+    jurisdiction me aayenge.
+  </p>
+
+  <h2>10. Contact</h2>
+  <p>Sawaal ho to: <a href={`mailto:${SITE.email}?subject=TERMS:`}>{SITE.email}</a></p>
+</PageShell>
