@@ -1,9 +1,13 @@
+# Apna Bollywood CMS — Sveltia CMS (Decap CMS drop-in)
+# Login: https://apnabollywood.com/admin/  ->  "Sign in with GitHub" / Personal Access Token
+# NOTE: base_url / auth_endpoint jaan-boojh kar hata diye gaye hain (auth.apnabollywood.com DNS
+# exist nahi karta). Multi-user OAuth chahiye to baad me sveltia-cms-auth worker deploy karke
+# base_url wapas add karna.
+
 backend:
   name: github
   repo: Gauravkth/blog
   branch: main
-  base_url: https://auth.apnabollywood.com
-  auth_endpoint: auth
 
 site_url: https://apnabollywood.com
 display_url: https://apnabollywood.com
@@ -16,11 +20,13 @@ publish_mode: simple
 collections:
   - name: posts
     label: Articles
+    label_singular: Article
     folder: src/content/posts
     create: true
     extension: md
     format: frontmatter
     slug: "{{slug}}"
+    summary: "{{title}} — {{category}}"
 
     fields:
       - { label: "Headline", name: "title", widget: "string" }
@@ -28,8 +34,8 @@ collections:
       - { label: "Excerpt / Meta Description", name: "description", widget: "text" }
       - { label: "Category", name: "category", widget: "select", options: ["News", "Box Office", "Reviews", "Features"] }
       - { label: "Author", name: "author", widget: "string", default: "Apna Bollywood" }
-      - { label: "Publish Date", name: "publishedAt", widget: "datetime" }
-      - { label: "Updated Date", name: "updatedAt", widget: "datetime", required: false }
+      - { label: "Publish Date", name: "publishedAt", widget: "datetime", date_format: "YYYY-MM-DD", time_format: "HH:mm", format: "YYYY-MM-DDTHH:mm:ssZ" }
+      - { label: "Updated Date", name: "updatedAt", widget: "datetime", required: false, date_format: "YYYY-MM-DD", time_format: "HH:mm", format: "YYYY-MM-DDTHH:mm:ssZ" }
       - { label: "Featured Image", name: "featuredImage", widget: "image", required: false }
       - { label: "Image Alt Text", name: "imageAlt", widget: "string", required: false }
       - { label: "Tags", name: "tags", widget: "list", required: false, default: [] }

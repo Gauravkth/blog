@@ -1,5 +1,35 @@
-export type Post={slug:string;title:string;description:string;category:'News'|'Box Office'|'Reviews'|'Features';publishedAt:string;updatedAt?:string;author:string;body:string[]};
-export const posts:Post[]=[
-{slug:'welcome-to-apna-bollywood',title:'Welcome to Apna Bollywood',description:'Fast, clean coverage of Hindi cinema, box office, reviews and film culture.',category:'Features',publishedAt:'2026-08-23T12:00:00+05:30',author:'Apna Bollywood',body:['Apna Bollywood is built for readers who want film updates without a slow, cluttered experience.','This site is fully static, mobile-first and intentionally light on JavaScript so article pages load quickly from Cloudflare Pages.','Replace this sample post with your own story when you are ready to publish.']},
-{slug:'box-office-tracker-sample',title:'Box Office Tracker: Sample Story',description:'A sample box-office article showing the publishing layout for Apna Bollywood.',category:'Box Office',publishedAt:'2026-08-23T11:00:00+05:30',author:'Apna Bollywood',body:['Use this format for opening-day numbers, weekend trends, advance booking updates and lifetime collections.','Keep factual claims sourced and update the article timestamp when figures change.']}
-];
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Post = {
+  slug: string;
+  title: string;
+  description: string;
+  category: 'News' | 'Box Office' | 'Reviews' | 'Features';
+  publishedAt: string;
+  updatedAt?: string;
+  author: string;
+  featuredImage?: string;
+  imageAlt?: string;
+  tags: string[];
+  entry: CollectionEntry<'posts'>;
+};
+
+/** All published posts, newest first. Drafts are hidden in production. */
+export async function getPosts(): Promise<Post[]> {
+  const entries = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
+  return entries
+    .map((entry) => ({
+      slug: entry.id,
+      title: entry.data.title,
+      description: entry.data.description,
+      category: entry.data.category,
+      publishedAt: entry.data.publishedAt.toISOString(),
+      updatedAt: entry.data.updatedAt?.toISOString(),
+      author: entry.data.author,
+      featuredImage: entry.data.featuredImage,
+      imageAlt: entry.data.imageAlt,
+      tags: entry.data.tags,
+      entry,
+    }))
+    .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
+}
