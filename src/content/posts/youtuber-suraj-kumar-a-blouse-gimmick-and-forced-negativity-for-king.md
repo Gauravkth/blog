@@ -46,4 +46,4 @@ People can easily tell the difference between someone who genuinely didn't enjoy
 
 **Final Thoughts**
 
-At the end of the day, movies will always survive harsh reviews if the paying public connects with them. History in Indian cinema has proven that time and again. You can wear whatever you want on camera, scream into the mic, and pass all the Day 1 verdicts you like for clout. But cheap stunts and forced negativity don't make you a credible critic. They just prove that you care more about your YouTube analytics than you do about cinema.
+At the end of the day, movies will always survive harsh reviews if the paying public connects with them. History in Indian cinema has proven that time and again. You can wear whatever you want on camera, scream into the mic, and pass all the Day 1 verdicts you like for clout. But cheap stunts and forced negativity don't make you a credible person. They just prove that you care more about your YouTube analytics than you do about cinema.
